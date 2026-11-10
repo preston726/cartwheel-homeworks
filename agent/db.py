@@ -249,6 +249,13 @@ def insert_refund(
     return int(cursor.lastrowid)
 
 
+def list_refunds_for_order(conn: sqlite3.Connection, order_id: int) -> list[sqlite3.Row]:
+    return conn.execute(
+        "SELECT id, amount_cents, status, created_at FROM refunds WHERE order_id = ? ORDER BY id",
+        (order_id,),
+    ).fetchall()
+
+
 def insert_escalation(
     conn: sqlite3.Connection,
     *,
