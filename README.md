@@ -1,3 +1,37 @@
+# AI agent evaluation coursework
+
+My work for Maven's **Evaluating and Improving AI Agents** course. The course builds a customer support agent for Cartwheel, a fictional commerce platform, then uses it to practice trace analysis, automated evals, LLM judges, CI, monitoring and improvement loops. The starter code comes from [ai-evals-course/cartwheel-homeworks](https://github.com/ai-evals-course/cartwheel-homeworks); my changes are the commits authored by me.
+
+**Stack:** Python 3.12, OpenAI Agents SDK, SQLite, pytest, uv
+
+## What I built
+
+| Homework | What I did | Key files |
+|---|---|---|
+| HW1: build and examine the agent | Implemented the five support tools: policy lookup, product search, order listing, order cancellation (authorization checked before any order detail is shared) and natural-language order search with fuzzy title matching. Added a sixth tool, `get_refund_status`, with role-based access and its own tests. Compared the spec with the system prompt, tested the gap on account changes (rule ESC-2: escalate to a human), and added the smallest prompt instruction to fix it. Logged 13 test conversations. | `agent/tools.py`, `agent/agent.py`, `tests/test_refund_status.py`, `hw1-session.jsonl` |
+| HW2 onward | In progress | |
+
+## What this shows
+
+- Designing agent tools with clear contracts and permission checks
+- Testing agent tools without model calls
+- Using a written spec to find and fix gaps in an agent's instructions
+- _(Your line: what you'd bring from this to a real product team.)_
+
+## Run it
+
+```bash
+uv sync
+uv run python -m seed.generate
+uv run pytest
+uv run python -m agent.cli --role shopper --user 1
+```
+
+Copy `.env.example` to `.env` and add a key for one model provider. Full setup is in the course README below.
+
+---
+
+
 # Cartwheel course repository
 
 > [!IMPORTANT]
