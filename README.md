@@ -16,7 +16,6 @@ My work for Maven's **Evaluating and Improving AI Agents** course. The course bu
 - Designing agent tools with clear contracts and permission checks
 - Testing agent tools without model calls
 - Using a written spec to find and fix gaps in an agent's instructions
-- _(Your line: what you'd bring from this to a real product team.)_
 
 ## Run it
 
